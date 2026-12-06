@@ -1,224 +1,390 @@
-# Antigravity Prompts: MindSpark Compose V2
+Absolutely. We're going to prepare for this practical exam step by step, and I want you to understand how to solve the exercises yourself, not just memorize commands.
 
-Copy-and-paste prompts for implementing `IMPLEMENTATION_PLAN_V2.md` (Tasks 19–35). **Start a fresh Antigravity chat for every task.** Replace `<N>` with the task number and `<ip>` with your LAN IP. Paths assume the four V2 docs are in `docs/mobile-compose/`.
+I've received your **4 files**, and I've started reviewing their contents.
 
----
+I will follow one important rule throughout our study:
 
-## 0. Human preflight (once, before Task 19)
+**Your uploaded materials are our reference.** I will refer to them before preparing each lesson, exercise, or correction. I won't introduce commands, techniques, or concepts from outside your materials. If something isn't covered in your files, I'll tell you rather than invent an answer.
 
-1. Copy these into the repo and commit: `docs/mobile-compose/{PARITY_ANALYSIS.md, IMPLEMENTATION_PLAN_V2.md, AGENT_WORKFLOW_V2.md, ANTIGRAVITY_PROMPTS.md}`. Keep the V1 `IMPLEMENTATION_PLAN.md`, `AGENT_WORKFLOW.md`, `contracts.md`.
-2. Create a branch: `git checkout -b feature/compose-parity-v2`.
-3. Whole stack running: `docker compose up --build -d`, and check `http://<ip>:8080/api/health` → 200. For features you will test, make sure these services are up: notification, session, media, subscription, ai (the AI service needs its provider key; billing "Polar" mode needs the sandbox keys, otherwise SIMULATED mode is used).
-4. Confirm `CORS_ALLOWED_ORIGINS` contains `http://<ip>:4200` (default `.env.example` does). Needed for Task 28. The web app must also be reachable from the phone's browser at `http://<ip>:4200` (Polar sends the browser there after payment).
-5. **Fonts: nothing to do.** Custom fonts are skipped; the app uses system fonts. (Optional: copy the web mascot, found with `find frontend -name "mindspark-mascot.png"`, to `mobile-compose/app/src/main/res/drawable/mindspark_mascot.png`; without it the agent uses a "M" mark.)
-6. Have a **second account** (web) and the web app open in a browser for checkpoints; a FREE-plan account is needed to hit the room limit (3 active rooms).
-7. Keep `hostIp=<ip>` in `~/.gradle/gradle.properties` so builds do not need `-PhostIp`.
-8. For Task 19: have a Bearer token ready for `curl` (copy the `Authorization` header from browser DevTools → Network on the web app; it expires within minutes, so refresh it when the agent asks) and a **closed** room you own with at least one idea, so the real error bodies can be captured. Never paste the token into a doc or fixture.
+# **Our study roadmap**
 
----
+We'll study Hive first, finish it completely, then move to MongoDB.
 
-## 1. Project kickoff prompt (**mandatory before Task 19**, no code)
+PART 1
 
-```text
-Read docs/mobile-compose/AGENT_WORKFLOW_V2.md, docs/mobile-compose/PARITY_ANALYSIS.md and the header sections (Code Level Rules delta, Global Constraints, Compose and Android traps, Review Focus, Execution notes) of docs/mobile-compose/IMPLEMENTATION_PLAN_V2.md.
+**Apache Hive**
 
-Do NOT write code. Then inspect mobile-compose/app/src/main/java/com/mindspark/compose/ and report in under 55 lines:
-1. Which V1 tasks (0-18) are actually present in the code, and any that look missing or different from IMPLEMENTATION_PLAN.md.
-2. The current values of CARD_WIDTH/CARD_HEIGHT, the palette, the join-code max length, and how a card tap is handled.
-3. Whether ./gradlew testDebugUnitTest currently passes (run it and show the summary line).
-4. Whether docs/mobile-compose/contracts.md and app/src/test/resources/fixtures/ exist (list what is there).
-5. Anything in PARITY_ANALYSIS.md or the V2 plan that conflicts with the existing code.
-6. Whether AuthViewModel maps sessionExpired to SignedOut, how RoomViewModel is created and keyed, what UserDto contains (is there a Keycloak sub?), and what the room top bar currently shows.
+1. **Databases, tables and reading data**
+    
+    CREATE DATABASE, CREATE TABLE, managed vs external, DESCRIBE, SHOW, LOAD DATA.
+    
+2. **SELECT and displaying data**
+    
+    SELECT, DISTINCT, LIMIT, selecting columns.
+    
+3. **Filtering data**
+    
+    WHERE, AND, OR, IN, BETWEEN, LIKE, RLIKE, IS NULL.
+    
+4. **Grouping and aggregation**
+    
+    COUNT, SUM, AVG, MIN, MAX, GROUP BY, HAVING.
+    
+5. **Sorting and top results**
+    
+    ORDER BY, DESC, ASC, LIMIT.
+    
+6. **Joins**
+    
+    INNER JOIN, LEFT JOIN, RIGHT JOIN, FULL OUTER JOIN.
+    
+7. **Subqueries and WITH**
+    
+    Nested SELECT statements and common table expressions.
+    
+8. **Functions**
+    
+    String, numerical, date, conditional and array functions.
+    
+9. **Window functions**
+    
+    OVER, PARTITION BY, LAG, LEAD, ROW_NUMBER.
+    
+10. **Partitioning and bucketing**
+    
+11. **INSERT, UPDATE and DELETE**
+    
+    Including ACID transactions and their required settings.
+    
+12. **Practical exam exercises**
+    
+    Library database, web server logs, WordCount and sessions.
+    
+
+PART 2
+
+**MongoDB**
+
+1. Databases, collections and importing data
+    
+2. Inserting documents
+    
+3. Reading, filtering and projections
+    
+4. Comparison and logical operators
+    
+5. Arrays and nested documents
+    
+6. Updating documents
+    
+7. Deleting documents
+    
+8. Aggregation pipeline
+    
+9. Unwind, group, lookup and out
+    
+10. Practical exam exercises
+    
+
+FINAL
+
+**Your mock practical exam**
+
+We'll create a complete exam covering both Hive and MongoDB, using the question styles and difficulty of your uploaded practice exams. You'll solve it first, and I'll correct your answers afterward.
+
+# **PART 1 — HIVE**
+
+## **Section 1: Databases, tables and reading data**
+
+Lesson 1
+
+Our first objective is to understand how to prepare data so that Hive can read it.
+
+Before writing SELECT queries, we need to know:
+
+- Where the data is stored.
+    
+- How to create a database.
+    
+- How to create tables.
+    
+- How to load files into tables.
+    
+- How to inspect the tables.
+    
+
+### **1. Creating a database**
+
+The basic syntax:
+
+```
+CREATE DATABASE database_name;
 ```
 
----
+Example:
 
-## 2. Tier A task prompt (`20, 21, 22, 24, 25, 27, 32, 34`)
-
-```text
-Read docs/mobile-compose/AGENT_WORKFLOW_V2.md, docs/mobile-compose/PARITY_ANALYSIS.md (only the sections cited by the task), docs/mobile-compose/contracts.md, and from docs/mobile-compose/IMPLEMENTATION_PLAN_V2.md read the header sections (Code Level Rules delta, Global Constraints, Compose and Android traps, Review Focus, Execution notes) plus Task <N> only.
-
-Implement Task <N> strictly following Tier A:
-- Write the failing tests first and show the FAIL output.
-- Implement the simplest Units 1-5 code; use exceptions only in the files the plan lists.
-- Use theme/MsColors tokens only; no hard-coded hex outside the three allowed files.
-- Update any V1 tests the task supersedes and tell me which.
-- Run ./gradlew testDebugUnitTest (targeted, then full) and ./gradlew assembleDebug and show the output.
-If the task has a Checkpoint, list exactly what I should test on my phone against the web app and STOP. Do not commit before I confirm.
+```
+CREATE DATABASE library;
 ```
 
----
+To enter the database:
 
-## 3. Tier B task prompt (`19, 23, 26, 28, 29, 30, 31, 33, 35`): step 1, Pre-Code Check only
-
-```text
-Read docs/mobile-compose/AGENT_WORKFLOW_V2.md, docs/mobile-compose/PARITY_ANALYSIS.md (only the sections cited by the task), docs/mobile-compose/contracts.md, and from docs/mobile-compose/IMPLEMENTATION_PLAN_V2.md read the header sections plus Task <N> only.
-
-We are starting Task <N>. Follow Tier B: read the relevant web, backend and contract files first, then output ONLY your short Pre-Code Check:
-1. Source check: files read + quoted key facts (endpoints, status/error codes and whether the code is in JSON "error", in "message" or absent (NO_CODE), limits, timeouts, event names).
-2. Trap & gesture check: 5-10 bullets, including which exceptions you will use and where.
-3. Differences found between the plan/PARITY/existing code and the source.
-4. File plan: exact files to create or modify.
-Do not write tests or code. Wait for my "Go".
+```
+USE library;
 ```
 
-### 3b. After you approve (same chat)
+Other useful commands:
 
-```text
-Go. Proceed with Task <N> using TDD: write the failing tests first and show the FAIL output, implement, then run the targeted tests, the full ./gradlew testDebugUnitTest and ./gradlew assembleDebug and show the output. Add the Compose UI tests under app/src/androidTest/ and tell me the exact connectedDebugAndroidTest command to run. At a Checkpoint, list what I must test on the phone and STOP.
+```
+SHOW DATABASES;
+
+DESCRIBE DATABASE library;
+
+SELECT current_database();
 ```
 
-### 3c. Approve with corrections (same chat)
+**Remember:** `CREATE DATABASE` creates the database, while `USE` selects it.
 
-```text
-Approved with changes: <your changes>. Update your file plan accordingly, then proceed with Task <N> following step 3b.
+### **2. Creating tables**
+
+Your materials distinguish between two important types of tables.
+
+**A. Managed table**
+
+Hive manages both the table metadata and its data.
+
+Example:
+
+```
+CREATE TABLE books (
+    book_id INT,
+    title STRING,
+    author STRING,
+    category STRING,
+    year INT,
+    price DOUBLE
+)
+ROW FORMAT DELIMITED
+FIELDS TERMINATED BY ',';
 ```
 
----
+Let's understand the syntax:
 
-## 4. Task 19 prompt (contracts v2, special Tier B)
-
-```text
-Read docs/mobile-compose/AGENT_WORKFLOW_V2.md, docs/mobile-compose/PARITY_ANALYSIS.md (all of section 5), docs/mobile-compose/contracts.md and from docs/mobile-compose/IMPLEMENTATION_PLAN_V2.md the header sections plus Task 19 only.
-
-This is Task 19. If docs/mobile-compose/contracts.md or the V1 fixtures in app/src/test/resources/fixtures/ do not exist, create them first (V1 sections and fixtures as described in Task 19 of the plan), then continue. First output the list of every source file you read (the plan's Step 3 lists them) and your answers to checks (a) to (m) with quoted evidence. For (a), capture the real error bodies with curl through the gateway (I will give you a Bearer token and a closed room; record NO_CODE where a body has no code; do not write the token anywhere). Then, without waiting, append the v2 sections to docs/mobile-compose/contracts.md, create the fixtures in app/src/test/resources/fixtures/v2/ using real JSON (copy from backend tests or DTO definitions; never invent fields; the error fixtures must be the real captured bodies), update FixturesTest, and show the FAIL then PASS output of ./gradlew testDebugUnitTest --tests "*FixturesTest".
-Finish with a table of every difference between PARITY_ANALYSIS.md section 5 and what the source code actually does, then STOP for my verification. Do not start Task 20.
-```
-
----
-
-## 5. Task-specific lines to append to the prompts above
-
-Append the line for your task to prompt 2 or 3 (they add context the plan only implies).
-
-| Task | Append this line |
+|Element|Meaning|
 |---|---|
-| 20 | `Remember: apiErrorCode must read both JSON "error" and "message" and accept only UPPER_SNAKE codes; ApiErrorBody also carries polarStatus. The backend returns NO code for its ResponseStatusException errors, so isRoomStateError (renamed from isRoomLockedError) is true for 409/403 with a null code or ROOM_CLOSED: add a test with Spring's default status-only body from error_backend_409_no_code.json and show both shapes from the Task 19 fixtures.` |
-| 21 | `Fonts are skipped by decision: use system fonts only through an MsFonts object (Display/Body/Mono); do not add or download font files and do not write a FontFilesTest. The mascot is optional (use a Primary "M" mark if it is missing). Include NoHardCodedColorsTest and migrate every old light-theme colour it finds.` |
-| 22 | `Supersedes V1: no FAB, join code length from Task 19 (6), plan-limit alert and participant-limit message. avatarBadges ports getInitialsBadge (owner initials or room-name fallback, then +N; no member initials). Delete CreateRoomDialog/JoinRoomDialog and update HomeScreenTest.` |
-| 23 | `View each tool PNG before deciding about tinting and report the result. CARD_WIDTH/HEIGHT become 220/120: list every V1 test and UI assertion you updated. The room top bar is two rows (back, room name, AI, participants, overflow + a RoomStatusStrip with CodePill, connection pill, StatusBadge), no wordmark; prove it at 360 dp with a 40-character name. Do not change gesture or realtime logic.` |
-| 24 | `No Admin entry anywhere. Bottom bar only on Home, Sessions, Billing. Add the single SignedOut effect in MindSparkApp (runs cleanup hooks once when AuthUiState becomes SignedOut, for log-out and session expiry); later tasks add their reset calls to it.` |
-| 25 | `Polling must be idempotent and lifecycle-bound (ON_START/ON_STOP) and stop on sign-out; show the virtual-time test and the test that the SignedOut effect calls reset() once.` |
-| 26 | `Print/PDF is replaced by Android Share of the exported file; confirm the FileProvider authority in the manifest, test filenameFromContentDisposition and sanitizeFilename (no path separator or ".." can reach cacheDir/exports). Delete is shown to every member like on the web; a 403 FORBIDDEN rolls back with the permission message.` |
-| 27 | `returnOrigin = EnvConfig.webOrigin (http://<ip>:4200). The pending checkout (id + createdAt, 30 min window) must survive process death (SharedPreferences). Follow the verifyPending outcome table exactly: 409 PAYMENT_NOT_COMPLETED with polarStatus "open" keeps the pending id and shows a neutral notice; any other polarStatus, 403 CHECKOUT_OWNERSHIP_MISMATCH and 400s clear it; ACTIVATED clears it; IOException/503 keep it without looping. No AI hook: AiViewModel reloads usage on open.` |
-| 28 | `I will test Polar only if sandbox keys are configured; otherwise SIMULATED. Show how resume + rotation cannot start two verification loops, and the "back from the browser without paying" test. After paying I must switch back to the app myself (the browser lands on the web billing page).` |
-| 29 | `GET .../vote-pools/active returns 204 when there is no pool: use Response<VotePool>. VotePoolHolder is a plain class owned by RoomViewModel (not a keyed ViewModel). The backend's 409/403 bodies have no code: isRoomStateError -> refreshRoom() first, then the fallback message. Card tap now opens the Idea Detail Sheet for every member; update the V1 tap-to-editor test.` |
-| 30 | `Never log image bytes or the Authorization header. Show the multipart request test proving there is no manual Content-Type. Check the source format with an inJustDecodeBounds pass BEFORE decoding: a real .gif must be rejected, not converted to JPEG. Target <= 3 MB (the gateway cuts media calls at 15 s). RoomMediaHolder is owned by RoomViewModel; the cache clears on room exit and on sign-out.` |
-| 31 | `Canvas-image coordinates are TOP-LEFT (ideas are centre). Gestures inside the scaled layer use localDeltaToWorld. Images are draggable only under Hand/Select; Eraser deletes; drawing tools draw through images. Extend RoomMediaHolder (not a ViewModel).` |
-| 32 | `AI calls must use the 70 s client (retrofitAi). Show the delayed-response test. Truncation and idea selection must follow what Task 19 recorded from ai-drawer.ts. Generated/improved text is truncated to 200 / 2000 characters before create/update (backend limit). No BillingViewModel hook: open() reloads /me and /usage.` |
-| 33 | `Keep each composable small; one file per result type as listed. Daily-limit error must not offer Retry.` |
-| 34 | `Save/Export must work in closed rooms (as on the web). AI summary checkbox only when activeSummaryText exists.` |
-| 35 | `Do not refactor. Fix only what the new tests prove is broken, and list any bug you find in earlier tasks before fixing it. SessionReset is called from the single SignedOut effect (it covers log-out and session expiry): reset notifications, billing, pending checkout and image cache; holders and AiViewModel die with the room. Also fill docs/mobile-compose/PARITY_ACCEPTANCE.md from the real code.` |
+|`CREATE TABLE`|Creates a table|
+|`books`|Table name|
+|`book_id INT`|Column and its type|
+|`STRING`|Text|
+|`INT`|Integer|
+|`DOUBLE`|Decimal number|
+|`FIELDS TERMINATED BY ','`|Columns are separated by commas|
 
----
+**B. External table**
 
-## 6. Checkpoint report (you → agent, after testing on the phone)
+The data stays at its specified HDFS location.
 
-```text
-Checkpoint <number> result:
-- Passed: <list>
-- Failed or odd: <list with steps, what the web shows, what the phone shows>
-- Screenshots attached: phone <screen> and web <screen> for Design QA.
-Please give me the Design QA table (element | web | mobile | fix) and fix colour/font/shape deviations and the failures above. Re-run the tests and builds and show the output. Do not commit until I confirm.
+Example from your practice materials:
+
+```
+CREATE EXTERNAL TABLE loans (
+    loan_id INT,
+    book_id INT,
+    member_id INT,
+    loan_date DATE,
+    return_date DATE
+)
+ROW FORMAT DELIMITED
+FIELDS TERMINATED BY ','
+LOCATION '/user/uti/loans';
 ```
 
-If everything passed:
+The important difference:
 
-```text
-Checkpoint <number> passed and the Design QA deviations are acceptable. Make the exact commit listed at the end of Task <N> (or give me the command), then stop.
+|Managed|External|
+|---|---|
+|Hive manages data and metadata|Hive manages metadata|
+|Data stored in the table location|Data stays at specified location|
+|DROP removes data and metadata|DROP removes metadata only|
+
+Exam trap
+
+If the question says:
+
+- Create a managed table → use `CREATE TABLE`.
+    
+- Create an external table → use `CREATE EXTERNAL TABLE`.
+    
+- Specify its HDFS location → use `LOCATION`.
+    
+
+### **3. CSV files with headers**
+
+Imagine your CSV file looks like this:
+
+```
+book_id,title,author,category,year,price
+1,Database Systems,John,Science,2015,35.5
+2,Python Guide,Ali,IT,2020,25.0
 ```
 
----
+Notice the first line contains column names.
 
-## 7. Design QA only (use when a UI task is done but the look is off)
+If you don't tell Hive to ignore the header, it may read that line as data.
 
-```text
-Compare my attached screenshots (phone and web) of <screen> against docs/mobile-compose/PARITY_ANALYSIS.md sections 2 and 3. Output a table: element | web | mobile | token or spec | fix. Then fix only colour, font, shape, badge and copy deviations using MsColors/theme tokens (no hex literals), keep layout unless it is broken, and re-run ./gradlew testDebugUnitTest and ./gradlew assembleDebug.
+Your materials give us this solution:
+
+```
+TBLPROPERTIES ('skip.header.line.count'='1');
 ```
 
----
+Complete example:
 
-## 8. Milestone code review (fresh chat; after Tasks 23, 28, 31, 35)
-
-```text
-Read docs/mobile-compose/AGENT_WORKFLOW_V2.md (section 5) and the Code Level Rules delta, Compose and Android traps and Review Focus of docs/mobile-compose/IMPLEMENTATION_PLAN_V2.md, plus the V1 traps in docs/mobile-compose/IMPLEMENTATION_PLAN.md.
-Review the Kotlin code in mobile-compose/app/src/main/ written in Tasks <RANGE> (23 = 19-23, 28 = 24-28, 31 = 29-31, 35 = 32-35).
-List ONLY real bugs, Units 1-5 violations (forbidden Flow operators, SharedFlow/Channel, reflection, new libraries), hex colours outside Color.kt/MsColors.kt/Palette.kt, missing canEdit guards, missing LazyColumn keys or ViewModel keys, wrong coordinate scaling, 403/409 handling mistakes (a null code must refresh the room, never be ignored or read as "removed"), 204 handling, a failing checkout verification repeating on every resume, a GIF converted instead of rejected, state not reset on sign-out or room exit, WebSocket-thread safety, and gesture or coroutine leaks.
-Output a table: file:line | problem | severity | minimal fix. No style rewrites, no advanced patterns. Do not edit files.
+```
+CREATE TABLE books (
+    book_id INT,
+    title STRING,
+    author STRING,
+    category STRING,
+    year INT,
+    price DOUBLE
+)
+ROW FORMAT DELIMITED
+FIELDS TERMINATED BY ','
+TBLPROPERTIES ('skip.header.line.count'='1');
 ```
 
-Then, to apply the review (new chat):
+**Memorize this:** When a CSV contains one header line, use `skip.header.line.count = 1`.
 
-```text
-Apply only the HIGH and MEDIUM findings from this review table: <paste table>. For each, write or extend a failing test first, fix minimally, then run ./gradlew testDebugUnitTest and ./gradlew assembleDebug and show the output. Do not touch anything else.
+### **4. Loading data into tables**
+
+This is particularly important in practical exams.
+
+There are two situations.
+
+**Situation A: File already exists in HDFS**
+
+```
+LOAD DATA INPATH
+'/user/uti/data/books.csv'
+INTO TABLE books;
 ```
 
----
+According to your study guide, this moves the file into the table folder.
 
-## 9. Recovery prompts
+**Situation B: File exists on the local Linux machine**
 
-**Agent started coding in Tier B without approval / jumped ahead**
-
-```text
-Stop. You violated AGENT_WORKFLOW_V2.md (Tier B requires an approved Pre-Code Check; one task per conversation). Revert uncommitted changes with git stash, then output only the Pre-Code Check for Task <N> and wait for my "Go".
+```
+LOAD DATA LOCAL INPATH
+'/home/uti/books.csv'
+INTO TABLE books;
 ```
 
-**Tests keep failing**
+This copies the file.
 
-```text
-Stop editing. Show the exact failing assertion and stack trace, state your hypothesis in two sentences, and name the single smallest change that tests it. Do not change tests to make them pass unless the test contradicts the plan or the contract; if so, quote the line that proves it.
+**The difference you must remember**
+
+**INPATH**
+
+# **HDFS**
+
+Moves the file
+
+**LOCAL INPATH**
+
+# **Local disk**
+
+Copies the file
+
+### **5. Reading and inspecting your tables**
+
+After loading data, we need to verify that everything worked.
+
+Your materials include:
+
+```
+SELECT * FROM books LIMIT 5;
 ```
 
-**Agent invented JSON fields, paths or colours**
+Displays the first five rows.
 
-```text
-You used values that are not in contracts.md or PARITY_ANALYSIS.md. List each invented value, the source file that proves the real one (quote it), and replace them. If no source proves it, remove it and tell me.
+```
+DESCRIBE books;
 ```
 
-**Agent used a forbidden construct or library**
+Displays the table structure.
 
-```text
-Remove <construct/library>. Re-implement with Units 1-5 constructs only (see Code Level Rules in IMPLEMENTATION_PLAN.md and the exceptions table in the V2 plan). If the plan's exceptions table does not allow it for that file, ask me instead.
+```
+DESCRIBE FORMATTED books;
 ```
 
-**New chat lost context mid-task**
+Displays additional information, including the HDFS location and table type.
 
-```text
-We are mid-way through Task <N> of IMPLEMENTATION_PLAN_V2.md. Read docs/mobile-compose/AGENT_WORKFLOW_V2.md, the header sections and Task <N> of the plan. Then run git status and git diff --stat, tell me which steps of Task <N> are already done (with evidence), which tests exist, and what remains. Do not rewrite finished work; continue from the first unfinished step.
+```
+SHOW TABLES;
 ```
 
-**A backend error body has no code (closed room, pool state, attachment limit)**
+Displays tables in the current database.
 
-```text
-That is expected for the backend's ResponseStatusException errors (no include-message, no handler). Do not invent a code and do not use message.contains(...). Use isRoomStateError: on a null-code 409/403 refresh the room first (GET /api/rooms/{id}); if it is closed or you were removed, update the UI; otherwise use the per-feature fallback message from PARITY section 5.3. Show me the real captured body and the test that covers it.
+```
+SHOW CREATE TABLE books;
 ```
 
-**Build fails on a device-specific or Gradle problem**
+Displays the SQL statement used to create the table.
 
-```text
-Show the full Gradle error, which command produced it, JAVA_HOME and the hostIp setting. Fix only the build configuration (no feature code), then re-run ./gradlew assembleDebug and show the output.
-```
+## **Section 1 — What you need to memorize**
 
----
+|Task|Command|
+|---|---|
+|Create database|`CREATE DATABASE`|
+|Select database|`USE`|
+|Create managed table|`CREATE TABLE`|
+|Create external table|`CREATE EXTERNAL TABLE`|
+|Ignore header|`skip.header.line.count`|
+|Load HDFS file|`LOAD DATA INPATH`|
+|Load local file|`LOAD DATA LOCAL INPATH`|
+|Display table structure|`DESCRIBE`|
+|Display HDFS location|`DESCRIBE FORMATTED`|
+|Display tables|`SHOW TABLES`|
 
-## 10. Suggested session schedule
+## **Section 1 — Your turn!**
 
-| Session | Task(s) | Human time |
-|---|---|---|
-| 1 | Preflight, kickoff prompt, Task 19 (+ your verification) | 30 min |
-| 2 | 20, 21 | 15 min + Design QA |
-| 3 | 22 (Checkpoint 9) | 20 min |
-| 4 | 23 (Checkpoint 10) then review | 40 min |
-| 5 | 24, 25 (Checkpoint 11) | 20 min |
-| 6 | 26 (Checkpoint 12) | 25 min |
-| 7 | 27, 28 (Checkpoint 13) then review | 40 min |
-| 8 | 29 (Checkpoint 14) | 30 min |
-| 9 | 30, 31 (Checkpoints 15a/15b) then review | 45 min |
-| 10 | 32, 33 (Checkpoint 16) | 35 min |
-| 11 | 34 (Checkpoint 17), 35 (Checkpoint 18), final review | 50 min |
+I don't want you to just read everything. We'll practice after each section, and I'll correct your answers before we move forward.
 
----
+These questions are based on the library exercise in your uploaded practice exam.
 
-## 11. Revision log
+**Mini practical exercise**
 
-- **v2.1 (cross-check against the repomix source):** kickoff prompt is mandatory; preflight adds the `:4200` reachability note and the Task 19 `curl` token/closed-room prerequisites; Task 19 prompt asks for real error bodies and checks (a)–(m); task-specific lines updated for tasks 20, 22–32 and 35; review prompt and recovery prompts extended (code-less 409/403, checkout resume loop, GIF conversion).
+4 questions
+
+**Question** **1**
+
+Create a database named university and select it.
+
+Show hint
+
+**Question** **2**
+
+Create a managed table students with id INT, name STRING and age INT. The CSV is comma-separated and has one header line.
+
+Show hint
+
+**Question** **3**
+
+The file students.csv is stored on HDFS at /user/uti/data/students.csv. Load it into students.
+
+Show hint
+
+**Question** **4**
+
+Display the structure and HDFS location of students.
+
+Show hint
+
+Submit my answers for correction
+
+**Our rule:** We don't move to Section 2 until you've understood Section 1.
+
+Once we're comfortable with Hive, we'll tackle MongoDB, and then I'll prepare your final combined practical exam.
+
+Let's start! 💪

@@ -7,6 +7,7 @@ CREATE DATABASE IF NOT EXISTS demo;
 SHOW DATABASES;
 USE demo; -- default database is called default
 DESCRIBE DATABASE demo;
+SELECT current_database(); -- shows current db
 DROP DATABASE demo;
 DROP DATABASE demo CASCADE;
 -- fails if the database still has tables
