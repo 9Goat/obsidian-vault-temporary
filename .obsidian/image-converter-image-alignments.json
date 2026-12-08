@@ -377,58 +377,6 @@
       "wrap": false
     }
   },
-  "University/Big data/hadoop/hdfs/hdfs storage structure.md": {
-    "52257e4bb74aab7afac81327b1e7f286": {
-      "position": "center",
-      "width": "",
-      "height": "",
-      "wrap": false
-    }
-  },
-  "University/Big data/hadoop/hdfs/operations on hdfs.md": {
-    "ab38f2baaf3a60600b23871e70c731ef": {
-      "position": "center",
-      "width": "",
-      "height": "",
-      "wrap": false
-    },
-    "c1563886eb1553e71bd6863dded7f876": {
-      "position": "center",
-      "width": "",
-      "height": "",
-      "wrap": false
-    },
-    "51c7611e866e0ee37e324e2729c6d581": {
-      "position": "center",
-      "width": "",
-      "height": "",
-      "wrap": false
-    }
-  },
-  "University/Big data/hadoop/mapreduce/map and reduce.md": {
-    "4136e3f1f621c2d9a0e3caf2075fa5d6": {
-      "position": "center",
-      "width": "",
-      "height": "",
-      "wrap": false
-    }
-  },
-  "University/Big data/hadoop/mapreduce/introduction.md": {
-    "55ccf3e7687ce08d07d713439e67fe10": {
-      "position": "center",
-      "width": "",
-      "height": "",
-      "wrap": false
-    }
-  },
-  "University/Big data/hadoop/yarn/yarn components.md": {
-    "6bb64cd88270287dd4479fdab16f39fb": {
-      "position": "center",
-      "width": "",
-      "height": "",
-      "wrap": false
-    }
-  },
   "CMO.md": {
     "cab27331b220d435f2e0ab4857008669": {
       "position": "center",
@@ -591,14 +539,6 @@
       "wrap": false
     },
     "7d01904660a042a349be74ef93e2024d": {
-      "position": "center",
-      "width": "",
-      "height": "",
-      "wrap": false
-    }
-  },
-  "University/Big data/1.important/4.Temporary.md": {
-    "55e41e01490499b004e35a80b1aae594": {
       "position": "center",
       "width": "",
       "height": "",

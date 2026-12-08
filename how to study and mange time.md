@@ -16,20 +16,22 @@ tags:
 > 1. **DROP Knowt & Thea:** Knowt limits you to 1 AI file/month, and Thea caps your daily cramming questions while trapping your notes inside its app. **Anki** (100% free on Desktop, Android via *AnkiDroid*, or iPhone via *AnkiWeb* browser) + **Obsidian** + **Gemini** completely replace both—with zero limits and better phone hallway reviews.
 > 2. **STOP converting all PDFs upfront:** Converting 15 lecture PDFs on Day 1 feels productive, but it's disguised procrastination. **Only convert the 1–2 lectures you are studying TODAY.**
 > 3. **Use Gemini Guided Learning as your #1 Tutor (ChatGPT `/study` as backup):** Gemini works inside Projects/Gems and gives you interactive quizzes, flashcards, and visuals on the free tier. ChatGPT `/study` doesn't work inside Projects.
-> 4. **Put the AI Studio Exam Simulator on a "VIP Only" rule:** Building a React app takes setup time. **Only** build an AI Studio Exam Simulator for **hard university midterms/finals**—never for routine weekly studying.
-> 5. **Fix why you forget Permanent Notes:** Reading great AI-generated notes creates the *illusion* of knowing. For AI & programming, you only remember what you **build from a blank file** and **review in Anki**.
+> 4. **Use alphaXiv for "on-the-spot" PDF reading & AI papers (not full tutoring):** Highlighting a confusing formula or French paragraph directly on a PDF in **alphaXiv** is way faster than starting a new chat. Save **Gemini Guided Learning** for structured section-by-section lessons and quizzes.
+> 5. **Put the AI Studio Exam Simulator on a "VIP Only" rule:** Building a React app takes setup time. **Only** build an AI Studio Exam Simulator for **hard university midterms/finals**—never for routine weekly studying.
+> 6. **Fix why you forget Permanent Notes:** Reading great AI-generated notes creates the *illusion* of knowing. For AI & programming, you only remember what you **build from a blank file** and **review in Anki**.
 
 ---
 
-## Your Streamlined 5-Tool Stack (100% Free)
+## Your Streamlined 6-Tool Stack (100% Free)
 
 | Role | Tool to Use | Where You Use It |
 | :--- | :--- | :--- |
 | **1. Find Resources** | Web AI + `searching for resources.md` | Laptop |
-| **2. Interactive Tutor** | **Gemini Guided Learning** (inside a Gem/Project) + `for guided learning ai.md` | Laptop |
-| **3. Notes & Vault** | **Obsidian** + Copilot (`OpenCode` + `gemini-4-hydrogen`) + `/obsidian-study-architect` | Laptop (write) / Phone (read in hallway) |
-| **4. Long-Term Memory** | `/anki-card-architect` -> **Anki** (with **FSRS** enabled, 5–10 min daily) | Laptop (generate & import) / **Phone** (hallway / outside / bed) |
-| **5. Hard Exam Prep** | **Google AI Studio Exam Simulator** (`interactive exams sites(ai studio).md`) | Laptop (Midterms & Finals only) |
+| **2. Quick PDF Q&A & AI Papers** | **alphaXiv** (browser extension / web reader) | Laptop (inline PDF questions & AI research papers) |
+| **3. Interactive Tutor** | **Gemini Guided Learning** (inside a Gem/Project) + `for guided learning ai.md` | Laptop |
+| **4. Notes & Vault** | **Obsidian** + Copilot (`OpenCode` + `gemini-4-hydrogen`) + `/obsidian-study-architect` | Laptop (write) / Phone (read in hallway) |
+| **5. Long-Term Memory** | `/anki-card-architect` -> **Anki** (with **FSRS** enabled, 5–10 min daily) | Laptop (generate & import) / **Phone** (hallway / outside / bed) |
+| **6. Hard Exam Prep** | **Google AI Studio Exam Simulator** (`interactive exams sites(ai studio).md`) | Laptop (Midterms & Finals only) |
 
 > [!tip] One-Time Anki Setup (Do This Once)
 > In **Anki Desktop**, open **Deck Options -> FSRS -> Enable FSRS** (and click **Save**). FSRS automatically schedules reviews smarter than Anki's old default algorithm, cutting your daily hallway review workload by ~20–30% for the same memory retention.
@@ -41,7 +43,8 @@ tags:
 
 ### Step 1: Convert ONLY Today's Lecture (5 mins — Laptop)
 1. Pick **1 lecture PDF** you are studying right now (do *not* batch-convert the whole semester).
-2. Run `convert pdf courses to md.md` in Gemini/ChatGPT to get a clean `.md` file, **OR** if the PDF is short and clean (under ~20 slides), skip straight to Step 2 with the PDF.
+   - *Quick Skim / Spot Help:* If you just want to read the PDF in your browser first and ask quick questions or translate a tricky slide, open it in **alphaXiv** and highlight the exact line to ask its AI.
+2. Run `convert pdf courses to md.md` (or `/pdf-to-course-markdown`) in Gemini/ChatGPT to get a clean `.md` file, **OR** if the PDF is short and clean (under ~20 slides), skip straight to Step 2 with the PDF.
 3. Open **Obsidian Copilot Chat** (`OpenCode` + `gemini-4-hydrogen`), run `/obsidian-study-architect`, choose **Exam Mode** (if it doesn't infer it automatically), approve the **Proposed Note Plan**, and let it build your structured chapter note (with collapsed `> [!question]-` active-recall quizzes).
    - *Rule:* Never spend more than 10 minutes tweaking the note. Let AI build it; your job is to **learn** it.
 
@@ -49,6 +52,7 @@ tags:
 1. Open **Gemini Guided Learning** (inside a Gemini Gem/Project for that course), attach the `.md`/PDF file, and paste `for guided learning ai.md`.
 2. Approve the Table of Contents it generates.
 3. Go through **one sub-section at a time**: read the short explanation, study the worked example, and **answer its end-of-section challenge without looking at your notes.**
+   - *(Tip: Keep the original PDF open in **alphaXiv** on the side if you want to quickly inspect a visual diagram or highlight a single equation without derailing your Guided Learning session.)*
 4. Once done, update your Obsidian note's YAML `status` / `confidence` properties to track where you stand.
 
 ### Step 3: Lock It In for Hallway Reviews (2 mins — Laptop -> Phone)
@@ -71,14 +75,15 @@ tags:
 
 ### Step 1: Filter the Best Resource First (10 mins — Laptop)
 1. Run `searching for resources.md` in AI search to find 1–2 modern, hands-on resources (e.g., official docs, a top GitHub repo, or a structured video course).
-2. Pick **ONE** resource and close the other 10 tabs.
+2. **For AI Research Papers:** Use **alphaXiv** directly to explore papers, read the AI overview/visual blog, and highlight sections to ask inline questions without switching tabs.
+3. Pick **ONE** resource and close the other 10 tabs.
 
 ### Step 2: Active Guided Learning + Coding Along (1–2 Pomodoros — Laptop)
-1. Learn the concept using **Gemini Guided Learning** (with `for guided learning ai.md` or standard chat) alongside your code editor.
+1. Learn the concept using **Gemini Guided Learning** (with `for guided learning ai.md` or standard chat) alongside your code editor—or **alphaXiv** + your code editor when working through an AI paper.
 2. **Never just watch or read.** Type and run every piece of code yourself, break it on purpose, and test what happens.
 
 ### Step 3: Capture Permanent Atomic Notes (5 mins — Laptop)
-1. When you finish a topic (e.g., *Python Decorators*, *Self-Attention*, *Docker Volumes*), paste your lesson chat summary, doc excerpt, or rough notes into **Obsidian Copilot Chat**.
+1. When you finish a topic (e.g., *Python Decorators*, *Self-Attention*, *Docker Volumes*), paste your lesson chat summary, alphaXiv notes/highlights, or doc excerpt into **Obsidian Copilot Chat**.
 2. Run `/obsidian-study-architect` and choose **Permanent Mode**.
 3. Review the Proposed Note Plan so it updates existing notes in `10_Concepts/`, creates walkthroughs in `20_Guides_and_Sources/`, and keeps `00_MOCs/` organized—avoiding duplicates.
 

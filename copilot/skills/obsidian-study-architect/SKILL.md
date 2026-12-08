@@ -1,6 +1,14 @@
 ---
 name: obsidian-study-architect
-description: Transforms Markdown learning materials, lecture notes, and technical resources into valid, well-structured Obsidian Flavored Markdown notes for either Exam Study Mode (syllabus guides, exam traps, active recall) or Permanent Mode (atomic concepts, walkthrough guides, MOCs). Infers or asks for the mode, checks the vault for existing notes, proposes a note plan for approval, generates notes in chunks, validates them, and ends with a source coverage report.
+description: Transforms Markdown learning materials, lecture notes, and
+  technical resources into valid, well-structured Obsidian Flavored Markdown
+  notes for either Exam Study Mode (syllabus guides, exam traps, active recall)
+  or Permanent Mode (atomic concepts, walkthrough guides, MOCs). Infers or asks
+  for the mode, checks the vault for existing notes, proposes a note plan for
+  approval, generates notes in chunks, validates them, and ends with a source
+  coverage report.
+metadata:
+  copilot-enabled-agents: opencode
 ---
 
 # Obsidian Study Architect
