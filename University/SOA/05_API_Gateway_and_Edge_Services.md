@@ -78,11 +78,11 @@ flowchart LR
 
 ## 6.17 API Gateway vs. Backend-for-Frontend (BFF)
 
-| Aspect | Single API Gateway | Backend-for-Frontend (BFF) |
-| :--- | :--- | :--- |
-| **Structure** | **Single gateway** for all clients | **Client-specific** backend layers tailored for UI needs (e.g., mobile BFF, web BFF) |
-| **Focus** | Generic cross-cutting concerns | Tailored APIs optimizing client performance and UX |
-| **When to use** | Simplicity and common cross-cutting needs | Clients have unique requirements and need optimized experiences |
+| Aspect          | Single API Gateway                        | Backend-for-Frontend (BFF)                                                           |
+| :-------------- | :---------------------------------------- | :----------------------------------------------------------------------------------- |
+| **Structure**   | **Single gateway** for all clients        | **Client-specific** backend layers tailored for UI needs (e.g., mobile BFF, web BFF) |
+| **Focus**       | Generic cross-cutting concerns            | Tailored APIs optimizing client performance and UX                                   |
+| **When to use** | Simplicity and common cross-cutting needs | Clients have unique requirements and need optimized experiences                      |
 
 *Real-world BFF adopters (Slide 20):* **Netflix**, **Airbnb**.
 

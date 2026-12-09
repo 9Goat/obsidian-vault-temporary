@@ -81,12 +81,12 @@ public interface ClientClient {
 
 **Usage:** `clientClient.getClient(10)` — Feign generates the proxy and deserializes the JSON response.
 
-| Advantages | Limits |
-| :--- | :--- |
-| Concise code, less boilerplate | **Blocking by default** |
-| Calls via interface and annotations | Depends on Spring Cloud |
-| Eureka / LoadBalancer integration | Not suited to the reactive **WebFlux** model |
-| Centralized configuration | Timeouts and errors must be configured |
+| Advantages                          | Limits                                       |
+| :---------------------------------- | :------------------------------------------- |
+| Concise code, less boilerplate      | **Blocking by default**                      |
+| Calls via interface and annotations | Depends on Spring Cloud                      |
+| Eureka / LoadBalancer integration   | Not suited to the reactive **WebFlux** model |
+| Centralized configuration           | Timeouts and errors must be configured       |
 
 > [!tip] Key Takeaway & Best Practice
 > FeignClient simplifies REST calls, but remains **blocking by default**. Always **define timeouts, handle errors, and avoid long call chains**.
@@ -113,12 +113,12 @@ Client client = restTemplate.getForObject(
 
 `getForObject()` directly returns a `Client` object after the response is received.
 
-| Advantages | Limits |
-| :--- | :--- |
-| Simple, easy-to-learn API | Blocking calls: thread is tied up |
-| Direct REST calls (`GET`, `POST`…) | Manual handling of repetitive code |
-| Automatic JSON / object conversion | Less suited to high concurrency |
-| Suited to imperative applications | **Deprecated since Spring Framework 7** |
+| Advantages                         | Limits                                  |
+| :--------------------------------- | :-------------------------------------- |
+| Simple, easy-to-learn API          | Blocking calls: thread is tied up       |
+| Direct REST calls (`GET`, `POST`…) | Manual handling of repetitive code      |
+| Automatic JSON / object conversion | Less suited to high concurrency         |
+| Suited to imperative applications  | **Deprecated since Spring Framework 7** |
 
 > [!warning] Exam Trap / Edge Case: RestTemplate Deprecation & Alternatives
 > **RestTemplate is deprecated since Spring Framework 7.** For new projects, Spring recommends:
@@ -157,11 +157,11 @@ sequenceDiagram
 - **Request-Response (Synchronous):** The caller is blocked waiting for a response.
 - **Fire-and-Forget (Asynchronous):** The caller sends a message into an event queue without waiting for a direct response.
 
-| Criterion | Request-Response (Req-Resp) | Fire-and-Forget |
-| :--- | :--- | :--- |
-| **Reliability** | Easier error handling | Requires reliable messaging |
-| **Complexity** | Simpler to implement | Requires more components |
-| **Latency** | Higher (waiting) | Lower, non-blocking |
+| Criterion       | Request-Response (Req-Resp) | Fire-and-Forget             |
+| :-------------- | :-------------------------- | :-------------------------- |
+| **Reliability** | Easier error handling       | Requires reliable messaging |
+| **Complexity**  | Simpler to implement        | Requires more components    |
+| **Latency**     | Higher (waiting)            | Lower, non-blocking         |
 
 ---
 
@@ -182,12 +182,12 @@ sequenceDiagram
 
 ## 9 Technical Deep Dive: HTTP vs. Apache Kafka
 
-| Feature | HTTP (Synchronous Standard) | Apache Kafka (Asynchronous Pub/Sub Engine) |
-| :--- | :--- | :--- |
-| **Model** | Request/Response, **Stateless**, strict **point-to-point** | **Pub/Sub**, Topics and **Consumer Groups** |
-| **Persistence** | Transient request/response | **Persistent** (events stored on disk in a persistent log) |
-| **Throughput** | Limited by synchronous waiting | **High throughput**, handles large volumes |
-| **Use cases** | Interactive web apps, simple REST APIs, immediate validation | Event-driven architectures, real-time data pipelines, large-scale integrations |
+| Feature         | HTTP (Synchronous Standard)                                  | Apache Kafka (Asynchronous Pub/Sub Engine)                                     |
+| :-------------- | :----------------------------------------------------------- | :----------------------------------------------------------------------------- |
+| **Model**       | Request/Response, **Stateless**, strict **point-to-point**   | **Pub/Sub**, Topics and **Consumer Groups**                                    |
+| **Persistence** | Transient request/response                                   | **Persistent** (events stored on disk in a persistent log)                     |
+| **Throughput**  | Limited by synchronous waiting                               | **High throughput**, handles large volumes                                     |
+| **Use cases**   | Interactive web apps, simple REST APIs, immediate validation | Event-driven architectures, real-time data pipelines, large-scale integrations |
 
 ---
 
@@ -197,15 +197,15 @@ sequenceDiagram
 > Messaging solutions enable communication between applications asynchronously or synchronously, decoupling producers from consumers.
 ^def-messaging
 
-| Criterion | JMS (Java Message Service) | RabbitMQ | Kafka |
-| :--- | :--- | :--- | :--- |
-| **Messaging model** | Point-to-point and publish/subscribe (depending on implementation) | Point-to-point and publish/subscribe (exchanges) | Pub/Sub (distributed logs) with partitions |
-| **Message type** | Java messages (`ObjectMessage`, `TextMessage`, etc.) | Text messages (AMQP) | Binary messages (format-independent) |
-| **Performance / Scalability** | Good performance (but less scalable) | Very good performance and horizontal scalability | Very high performance (handles large volumes, high throughput) |
-| **Reliability** | High (transactions, ACK) | High (ACK, replication, quorum) | Very high (replication, partitions, recovery after failure) |
-| **Ecosystem / Integration** | Broad (Java EE, Spring, enterprise apps) | Broad (AMQP, many clients, plugins) | Very broad (Kafka Connect, Streams, Big Data ecosystem) |
-| **Ease of use** | Medium (Java implementations, more complex) | Easy (simple API, many tools) | More complex (partition and offset concepts) |
-| **Typical use cases** | Java EE apps, enterprise integration, transactions | Microservices, real-time apps, queues, async tasks | Data streaming, real-time processing, logs, analytics, Big Data |
+| Criterion                     | JMS (Java Message Service)                                         | RabbitMQ                                           | Kafka                                                           |
+| :---------------------------- | :----------------------------------------------------------------- | :------------------------------------------------- | :-------------------------------------------------------------- |
+| **Messaging model**           | Point-to-point and publish/subscribe (depending on implementation) | Point-to-point and publish/subscribe (exchanges)   | Pub/Sub (distributed logs) with partitions                      |
+| **Message type**              | Java messages (`ObjectMessage`, `TextMessage`, etc.)               | Text messages (AMQP)                               | Binary messages (format-independent)                            |
+| **Performance / Scalability** | Good performance (but less scalable)                               | Very good performance and horizontal scalability   | Very high performance (handles large volumes, high throughput)  |
+| **Reliability**               | High (transactions, ACK)                                           | High (ACK, replication, quorum)                    | Very high (replication, partitions, recovery after failure)     |
+| **Ecosystem / Integration**   | Broad (Java EE, Spring, enterprise apps)                           | Broad (AMQP, many clients, plugins)                | Very broad (Kafka Connect, Streams, Big Data ecosystem)         |
+| **Ease of use**               | Medium (Java implementations, more complex)                        | Easy (simple API, many tools)                      | More complex (partition and offset concepts)                    |
+| **Typical use cases**         | Java EE apps, enterprise integration, transactions                 | Microservices, real-time apps, queues, async tasks | Data streaming, real-time processing, logs, analytics, Big Data |
 
 **Summary Guidance:**
 - **JMS:** Java standard, reliable, ideal for enterprise Java integration.

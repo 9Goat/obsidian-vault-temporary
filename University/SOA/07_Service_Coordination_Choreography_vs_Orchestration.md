@@ -57,10 +57,10 @@ flowchart LR
     Bus -->|PaymentConfirmed Event| SS["Shipping Service<br/>(Listens & ships order)"]
 ```
 
-| Advantages (+) | Disadvantages (−) |
-| :--- | :--- |
-| Highly scalable | **Debugging complexity** (hard to follow the overall flow) |
-| Fully decoupled services (easy to add a new component) | Risk of **event storms** (*Event Storms*) |
+| Advantages (+)                                         | Disadvantages (−)                                          |
+| :----------------------------------------------------- | :--------------------------------------------------------- |
+| Highly scalable                                        | **Debugging complexity** (hard to follow the overall flow) |
+| Fully decoupled services (easy to add a new component) | Risk of **event storms** (*Event Storms*)                  |
 
 ---
 
@@ -82,11 +82,11 @@ flowchart TD
     OS & PS & IS & SS -.-> NS[Notification Service]
 ```
 
-| Advantages (+) | Disadvantages (−) |
-| :--- | :--- |
-| Perfect visibility of the business flow | **Strong coupling** with the orchestrator |
-| Simplified debugging | Orchestrator can become a **Single Point of Failure (SPOF)** |
-| Easy management of complex transactions and **compensations (rollbacks)** | Potential **bottleneck** limiting scaling |
+| Advantages (+)                                                            | Disadvantages (−)                                            |
+| :------------------------------------------------------------------------ | :----------------------------------------------------------- |
+| Perfect visibility of the business flow                                   | **Strong coupling** with the orchestrator                    |
+| Simplified debugging                                                      | Orchestrator can become a **Single Point of Failure (SPOF)** |
+| Easy management of complex transactions and **compensations (rollbacks)** | Potential **bottleneck** limiting scaling                    |
 
 > [!warning] Exam Trap / Edge Case: Compensating Transactions (Rollbacks)
 > **Wrong intuition:** "Choreography is always better in microservices because it is more decoupled."  
