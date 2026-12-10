@@ -24,10 +24,10 @@ var message3: String = "Bonjour tout le monde!" _// 3rd: var + explicit type_
 
 one of them is basic variable  the other is final that cannot change it values after intialization
 
-|**Keyword**|**Meaning**|**Can be reassigned?**|**Java equivalent**|
-|---|---|---|---|
-|val (value)|A reference that **cannot change** once initialised|No|final|
-|var (variable)|A variable whose content **can change**|Yes|a normal variable|
+| **Keyword**    | **Meaning**                                         | **Can be reassigned?** | **Java equivalent** |
+| -------------- | --------------------------------------------------- | ---------------------- | ------------------- |
+| val (value)    | A reference that **cannot change** once initialised | No                     | final               |
+| var (variable) | A variable whose content **can change**             | Yes                    | a normal variable   |
 
 
 ```kotlin
@@ -340,6 +340,15 @@ Displays text on screen.
 - `fontWeight` (FontWeight): Thickness of text (e.g., `FontWeight.Bold`, `FontWeight.Normal`)
 - `color` (Color): Color of the text (e.g., `Color.Blue`, `Color.White`)
 
+```kotlin
+Text(
+    text = "Bonjour tout le monde!",
+    fontSize = 24.sp,
+    fontWeight = FontWeight.Bold,
+    color = Color.Blue
+)
+```
+
 ---
 
 ### 2. Button Components
@@ -353,6 +362,16 @@ A clickable button with a content slot.
 - `modifier` (Modifier): Styling, sizing, and positioning (optional)
 - `content` (@Composable): Content inside the button (typically a Text)
 
+```kotlin
+Button(
+    onClick = { println("Button clicked!") },
+    enabled = true,
+    modifier = Modifier.padding(8.dp)
+) {
+    Text("Click me")
+}
+```
+
 ---
 
 ### 3. Image Components
@@ -365,6 +384,16 @@ Displays an image from resources.
 - `contentDescription` (String): Accessibility description of the image
 - `modifier` (Modifier): Size, padding, and other styling (optional)
 
+```kotlin
+Image(
+    painter = painterResource(id = R.drawable.photo),
+    contentDescription = "Profile picture",
+    modifier = Modifier
+        .size(120.dp)
+        .padding(8.dp)
+)
+```
+
 ---
 
 ### 4. Spacing Components
@@ -374,6 +403,14 @@ Displays an image from resources.
 Adds empty space between elements.
 
 - `modifier` (Modifier): Must specify `height()` or `width()` to determine space size
+
+```kotlin
+Column {
+    Text("First item")
+    Spacer(modifier = Modifier.height(16.dp))
+    Text("Second item")
+}
+```
 
 ---
 
@@ -387,6 +424,16 @@ Standard text input field.
 - `onValueChange` ((String) -> Unit): Callback when text changes, receives new text
 - `modifier` (Modifier): Styling and sizing (optional
 
+```kotlin
+var name by remember { mutableStateOf("") }
+
+TextField(
+    value = name,
+    onValueChange = { newText -> name = newText },
+    modifier = Modifier.fillMaxWidth()
+)
+```
+
 #### OutlinedTextField
 
 Text input with an outline border.
@@ -395,6 +442,17 @@ Text input with an outline border.
 - `onValueChange` ((String) -> Unit): Callback when text changes
 - `label` (@Composable): Label text displayed inside the field (optional)
 - `modifier` (Modifier): Styling and sizing (optional)
+
+```kotlin
+var email by remember { mutableStateOf("") }
+
+OutlinedTextField(
+    value = email,
+    onValueChange = { email = it },
+    label = { Text("Email") },
+    modifier = Modifier.fillMaxWidth()
+)
+```
 
 ---
 
@@ -407,6 +465,18 @@ A checkbox that can be checked/unchecked.
 - `checked` (Boolean): Current checked state
 - `onCheckedChange` ((Boolean) -> Unit): Callback when state changes, receives new state
 
+```kotlin
+var isChecked by remember { mutableStateOf(false) }
+
+Row(verticalAlignment = Alignment.CenterVertically) {
+    Checkbox(
+        checked = isChecked,
+        onCheckedChange = { isChecked = it }
+    )
+    Text("Accept terms")
+}
+```
+
 #### Switch
 
 A toggle switch (on/off).
@@ -414,12 +484,41 @@ A toggle switch (on/off).
 - `checked` (Boolean): Current on/off state
 - `onCheckedChange` ((Boolean) -> Unit): Callback when toggled, receives new state
 
+```kotlin
+var isDarkMode by remember { mutableStateOf(false) }
+
+Row(verticalAlignment = Alignment.CenterVertically) {
+    Text("Dark Mode")
+    Spacer(modifier = Modifier.width(8.dp))
+    Switch(
+        checked = isDarkMode,
+        onCheckedChange = { isDarkMode = it }
+    )
+}
+```
+
 #### RadioButton
 
 A radio button for single selection.
 
 - `selected` (Boolean): Whether this option is currently selected
 - `onClick` (() -> Unit): Callback when the radio button is clicked
+
+```kotlin
+var selectedOption by remember { mutableStateOf("Option A") }
+
+Column {
+    listOf("Option A", "Option B").forEach { option ->
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            RadioButton(
+                selected = (option == selectedOption),
+                onClick = { selectedOption = option }
+            )
+            Text(option)
+        }
+    }
+}
+```
 
 ---
 
@@ -432,6 +531,21 @@ A material design card with elevation and rounded corners.
 - `modifier` (Modifier): Padding, size, and positioning (optional)
 - `elevation` (Dp): Shadow depth (e.g., `CardDefaults.cardElevation(4.dp)`)
 - `content` (@Composable): Content inside the card
+
+```kotlin
+Card(
+    modifier = Modifier
+        .fillMaxWidth()
+        .padding(16.dp),
+    elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+) {
+    Column(modifier = Modifier.padding(16.dp)) {
+        Text("Card Title", fontWeight = FontWeight.Bold)
+        Spacer(modifier = Modifier.height(4.dp))
+        Text("This is the content inside the card.")
+    }
+}
+```
 
 ---
 
@@ -447,6 +561,20 @@ Arranges children vertically in a sequence.
 - `verticalArrangement` (Arrangement): How children are distributed vertically (Start, Center, End, SpaceBetween, SpaceAround, SpaceEvenly)
 - `horizontalAlignment` (Alignment): How children are aligned horizontally (Start, CenterHorizontally, End)
 
+```kotlin
+Column(
+    modifier = Modifier
+        .fillMaxSize()
+        .padding(16.dp),
+    verticalArrangement = Arrangement.Center,
+    horizontalAlignment = Alignment.CenterHorizontally
+) {
+    Text("Top")
+    Text("Middle")
+    Text("Bottom")
+}
+```
+
 #### Row
 
 ![[image-466.png]]
@@ -457,6 +585,20 @@ Arranges children horizontally in a sequence.
 - `horizontalArrangement` (Arrangement): How children are distributed horizontally (Start, Center, End, SpaceBetween, SpaceAround, SpaceEvenly)
 - `verticalAlignment` (Alignment): How children are aligned vertically (Top, CenterVertically, Bottom)
 
+```kotlin
+Row(
+    modifier = Modifier
+        .fillMaxWidth()
+        .padding(16.dp),
+    horizontalArrangement = Arrangement.SpaceBetween,
+    verticalAlignment = Alignment.CenterVertically
+) {
+    Text("Left")
+    Text("Center")
+    Text("Right")
+}
+```
+
 #### Box
 
 ![[image-467.png]]
@@ -466,6 +608,21 @@ Stacks children on top of each other (equivalent to FrameLayout).
 - `modifier` (Modifier): Size of the box
 - `contentAlignment` (Alignment): Default alignment for all children (TopStart, TopCenter, TopEnd, CenterStart, Center, CenterEnd, BottomStart, BottomCenter, BottomEnd)
 - `content` (@Composable): Children that will be stacked
+
+```kotlin
+Box(
+    modifier = Modifier
+        .size(150.dp)
+        .background(Color.LightGray),
+    contentAlignment = Alignment.Center
+) {
+    Image(
+        painter = painterResource(id = R.drawable.photo),
+        contentDescription = "Background"
+    )
+    Text("Overlay", color = Color.White, fontWeight = FontWeight.Bold)
+}
+```
 
 ---
 
@@ -482,6 +639,19 @@ Efficient scrolling vertical list for large datasets.
     - `items(list)` (List): Iterates over a list of data
     - `item` (Any): Single item in the list
 
+```kotlin
+val fruits = listOf("Apple", "Banana", "Orange", "Mango")
+
+LazyColumn(modifier = Modifier.fillMaxSize()) {
+    item {
+        Text("Fruits List", fontWeight = FontWeight.Bold, modifier = Modifier.padding(8.dp))
+    }
+    items(fruits) { fruit ->
+        Text(text = fruit, modifier = Modifier.padding(8.dp))
+    }
+}
+```
+
 #### LazyRow
 
 Efficient scrolling horizontal list for large datasets.
@@ -490,6 +660,21 @@ Efficient scrolling horizontal list for large datasets.
 - `content` (LazyListScope): DSL block containing `items()` calls
     - `items(list)` (List): Iterates over a list of data
     - `item` (Any): Single item in the list
+
+```kotlin
+val tags = listOf("Kotlin", "Compose", "Android", "UI")
+
+LazyRow(
+    modifier = Modifier.fillMaxWidth(),
+    horizontalArrangement = Arrangement.spacedBy(8.dp)
+) {
+    items(tags) { tag ->
+        Card(modifier = Modifier.padding(4.dp)) {
+            Text(text = tag, modifier = Modifier.padding(12.dp))
+        }
+    }
+}
+```
 
 #### LazyVerticalGrid
 
@@ -500,6 +685,24 @@ Efficient scrolling grid layout.
 - `content` (LazyGridScope): DSL block containing `items()` calls
     - `items(list)` (List): Iterates over a list of data
     - `item` (Any): Single item in the grid
+
+```kotlin
+val numbers = (1..12).toList()
+
+LazyVerticalGrid(
+    columns = GridCells.Fixed(3),
+    modifier = Modifier.fillMaxSize()
+) {
+    items(numbers) { number ->
+        Card(modifier = Modifier.padding(4.dp)) {
+            Text(
+                text = "Item $number",
+                modifier = Modifier.padding(16.dp)
+            )
+        }
+    }
+}
+```
 
 
  
@@ -601,6 +804,76 @@ whenever the value of that variable changes, the composable component will autom
 ![[image-458.png]]
 ![[image-459.png]]
 
+#### 1. Counter with `remember` and `mutableStateOf`
+
+```kotlin
+@Composable
+fun CounterScreen() {
+    var compteur by remember { mutableStateOf(0) }
+
+    Column(
+        modifier = Modifier.padding(16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text(text = "Compteur : $compteur", fontSize = 24.sp)
+        Spacer(modifier = Modifier.height(8.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Button(onClick = { compteur++ }) {
+                Text("+1")
+            }
+            Button(onClick = { compteur = 0 }) {
+                Text("Reset")
+            }
+        }
+    }
+}
+```
+
+#### 2. Stateful Input (`TextField` + `Switch`)
+
+```kotlin
+@Composable
+fun ProfileForm() {
+    var name by remember { mutableStateOf("") }
+    var notificationsEnabled by remember { mutableStateOf(true) }
+
+    Column(modifier = Modifier.padding(16.dp)) {
+        OutlinedTextField(
+            value = name,
+            onValueChange = { name = it },
+            label = { Text("Nom") },
+            modifier = Modifier.fillMaxWidth()
+        )
+        Spacer(modifier = Modifier.height(12.dp))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text("Notifications")
+            Spacer(modifier = Modifier.width(8.dp))
+            Switch(
+                checked = notificationsEnabled,
+                onCheckedChange = { notificationsEnabled = it }
+            )
+        }
+        Spacer(modifier = Modifier.height(8.dp))
+        Text("Bonjour $name! Notifications: ${if (notificationsEnabled) "ON" else "OFF"}")
+    }
+}
+```
+
+#### 3. Surviving Screen Rotation with `rememberSaveable`
+
+`remember` resets when the screen rotates (Activity is recreated). Use `rememberSaveable` to keep the state across configuration changes:
+
+```kotlin
+@Composable
+fun PersistentCounter() {
+    var count by rememberSaveable { mutableStateOf(0) }
+
+    Button(onClick = { count++ }) {
+        Text("Clicked $count times")
+    }
+}
+```
+
 ### Shared states
 
 a state can be passed  as a parameter to an another component, and when the value of the passed parameter changes it will also update that component UI
@@ -638,6 +911,62 @@ onClick = {
   }
 commandes.forEach { Text(it) }
 ```
+
+## Menus
+
+In Jetpack Compose, menus are built using `DropdownMenu` and `DropdownMenuItem`, controlled by a `Boolean` state (`expanded`) that decides whether the menu is open or closed.
+
+- `DropdownMenu`: Container for the menu items
+  - `expanded` (Boolean): `true` to show the menu, `false` to hide it
+  - `onDismissRequest` (() -> Unit): Called when the user taps outside the menu (usually sets `expanded = false`)
+- `DropdownMenuItem`: A single clickable option inside the menu
+  - `text` (@Composable): The label displayed for the option (e.g., `Text("Settings")`)
+  - `onClick` (() -> Unit): Action executed when the option is clicked (don't forget to set `expanded = false`)
+
+> **Note:** Wrap the trigger (like a `Button` or `IconButton`) and the `DropdownMenu` inside a `Box` so the menu anchors properly to the trigger.
+
+### Simple Dropdown Menu
+
+```kotlin
+@Composable
+fun SimpleMenu() {
+    var expanded by remember { mutableStateOf(false) }
+
+    Box {
+        Button(onClick = { expanded = true }) {
+            Text("Open Menu")
+        }
+
+        DropdownMenu(
+            expanded = expanded,
+            onDismissRequest = { expanded = false }
+        ) {
+            DropdownMenuItem(
+                text = { Text("Profile") },
+                onClick = {
+                    expanded = false
+                    // Handle Profile click
+                }
+            )
+            DropdownMenuItem(
+                text = { Text("Settings") },
+                onClick = {
+                    expanded = false
+                    // Handle Settings click
+                }
+            )
+            DropdownMenuItem(
+                text = { Text("Logout") },
+                onClick = {
+                    expanded = false
+                    // Handle Logout click
+                }
+            )
+        }
+    }
+}
+```
+
 
 ## Communication between activities with intent
 
@@ -750,3 +1079,72 @@ context.startActivity(intent)
 
 - `Intent.ACTION_VIEW`: The action constant (view the data)
 - `Uri.parse(url)`: Parses the URL string into a Uri object
+
+private var savedValue = ""
+
+lifecycleScope.launch {
+    lire().collect { value ->
+        savedValue = value
+    }
+}
+
+
+
+## Coroutines
+
+A `suspend` function cannot be called directly from regular code because it needs to run inside a **Coroutine Scope**. 
+
+There are 3 main ways to launch and use a coroutine:
+
+### 1. In a UI Event / Button (`rememberCoroutineScope`)
+Used when you want to trigger a suspend function from a user interaction (like a button click):
+
+```kotlin
+@Composable
+fun MyScreen() {
+    val scope = rememberCoroutineScope()
+
+    Button(onClick = {
+        scope.launch {
+            fetchData() // suspend function called safely
+        }
+    }) {
+        Text("Load Data")
+    }
+}
+````
+
+### 2. On Screen Load / State Change (`LaunchedEffect`)
+
+Used when you want to run a suspend function automatically as soon as the Composable appears, or whenever a specific key changes:
+
+```kotlin
+@Composable
+fun UserScreen(userId: String) {
+    var data by remember { mutableStateOf("Loading...") }
+
+    // Runs automatically when Composable enters screen or when userId changes
+    LaunchedEffect(userId) {
+        data = fetchUserData(userId)
+    }
+
+    Text(data)
+}
+```
+
+### 3. Inside a ViewModel (`viewModelScope`)
+
+The recommended approach for business logic. The coroutine is automatically cancelled when the ViewModel is destroyed:
+
+```kotlin
+class MyViewModel : ViewModel() {
+    var result by mutableStateOf("")
+        private set
+
+    fun loadData() {
+        viewModelScope.launch {
+            result = repository.fetchData()
+        }
+    }
+}
+```
